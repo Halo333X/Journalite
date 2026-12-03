@@ -10,7 +10,6 @@ import java.time.format.FormatStyle;
 import java.util.Date;
 import java.util.Locale;
 
-// Date conversions shared by all screens. In the database dates are always saved as ISO text.
 public final class DateHelper {
 
     private static final String EXIF_DATE_FORMAT = "yyyy:MM:dd HH:mm:ss";
@@ -18,7 +17,6 @@ public final class DateHelper {
     private DateHelper() {
     }
 
-    // ISO text (yyyy-MM-ddTHH:mm:ss) -> readable date and time in the language of the phone
     public static String toDisplay(String isoDate) {
         if (isoDate == null || isoDate.isEmpty()) return "";
         try {
@@ -29,12 +27,10 @@ public final class DateHelper {
         }
     }
 
-    // Milliseconds -> ISO text
     public static String millisToIso(long millis) {
         return new SimpleDateFormat(Constants.DATE_FORMAT_ISO, Locale.US).format(new Date(millis));
     }
 
-    // Date text read by ExifInterface (yyyy:MM:dd HH:mm:ss) -> ISO text, or null if it cannot be read
     public static String exifToIso(String exifDate) {
         if (exifDate == null) return null;
         try {

@@ -14,8 +14,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable openNextScreen = () -> {
-        // TODO: change the destination to MainActivity when screen 1 exists
-        startActivity(new Intent(this, AddHomeWorkActivity.class));
+        startActivity(new Intent(this, MainActivity.class));
         finish();
     };
 

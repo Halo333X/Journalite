@@ -75,6 +75,28 @@ public class AdminSQLiteOpenHelper extends SQLiteOpenHelper {
         return homeWork;
     }
 
+    public List<HomeWork> getAllHomeWorks() {
+        SQLiteDatabase db = getReadableDatabase();
+        List<HomeWork> homeWorks = new ArrayList<>();
+        String[] columns = {"homework_id", "title", "subject", "description", "review_date", "has_notifications", "status", "photo_path", "photo_date"};
+        Cursor cursor = db.query("homeworks", columns, null, null, null, null, "review_date ASC, homework_id ASC");
+        while (cursor.moveToNext()) {
+            homeWorks.add(new HomeWork(
+                    cursor.getInt(0),
+                    cursor.getString(1),
+                    cursor.getString(2),
+                    cursor.getString(3),
+                    cursor.getString(4),
+                    cursor.getInt(5) == 1,
+                    cursor.getString(6),
+                    cursor.getString(7),
+                    cursor.getString(8)
+            ));
+        }
+        cursor.close();
+        return homeWorks;
+    }
+
     public int updateEvidence(int id, String photoPath, String photoDate) {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues values = new ContentValues();

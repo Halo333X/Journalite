@@ -39,7 +39,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         );
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(android.R.drawable.ic_popup_reminder)
+                .setSmallIcon(R.drawable.ic_stat_name)
                 .setContentTitle(context.getString(R.string.reminder_title, subject))
                 .setContentText(context.getString(R.string.reminder_text, title))
                 .setStyle(new NotificationCompat.BigTextStyle()

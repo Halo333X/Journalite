@@ -36,8 +36,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.io.File;
 import java.io.IOException;
 
-// Screen 3: shows one homework and lets the user complete it by taking an evidence photo.
-// It receives the homework id in the Intent (Constants.EXTRA_HOMEWORK_ID).
 public class HomeWorkDetailActivity extends AppCompatActivity {
 
     private AdminSQLiteOpenHelper dbHelper;
@@ -50,7 +48,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
     private ImageView ivEvidence;
     private MaterialButton btnTakePhoto;
 
-    // Opens the camera app and saves the photo in the Uri we give it
     private final ActivityResultLauncher<Uri> takePictureLauncher =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> onPictureTaken(success));
 
@@ -71,7 +68,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         }
     }
 
-    // Keeps the toolbar below the status bar and the content above the navigation bar
     private void setupWindowInsets() {
         View root = findViewById(R.id.mainDetail);
         View scroll = findViewById(R.id.scrollDetail);
@@ -110,7 +106,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         btnTakePhoto.setOnClickListener(v -> takeEvidencePhoto());
     }
 
-    // Reads the homework from the database. If it does not exist, closes the screen.
     private boolean loadHomeWork() {
         homeWork = dbHelper.getHomeWork(homeWorkId);
         if (homeWork == null) {
@@ -146,7 +141,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         }
     }
 
-    // ---------------------------------------------------------------- Evidence photo
 
     private void showEvidence() {
         tvEvidenceDate.setText(getString(R.string.evidence_registered_on,
@@ -165,7 +159,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         tvEvidenceResolution.setText(getString(R.string.evidence_resolution, getResolutionText(path, rotation)));
     }
 
-    // The photo is always saved with the same name, so it can be found again after the camera closes
     private File getEvidenceFile() {
         File dir = new File(getFilesDir(), Constants.EVIDENCE_DIR);
         if (!dir.exists() && !dir.mkdirs()) {
@@ -202,7 +195,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         }
 
         if (!success) {
-            // The user closed the camera without taking a photo: remove the empty file
             file.delete();
             return;
         }
@@ -213,7 +205,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
 
         int updated = dbHelper.updateEvidence(homeWorkId, file.getAbsolutePath(), readCaptureDate(file));
         if (updated > 0) {
-            // The task is done, so its reminder is no longer needed
             ReminderScheduler.cancel(this, homeWorkId);
             vibrate();
             Toast.makeText(this, R.string.evidence_saved, Toast.LENGTH_SHORT).show();
@@ -225,7 +216,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         }
     }
 
-    // Capture date from the photo metadata (EXIF), saved as ISO text. If missing, uses the file date.
     private String readCaptureDate(File file) {
         try {
             ExifInterface exif = new ExifInterface(file.getAbsolutePath());
@@ -238,12 +228,10 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
                 return isoDate;
             }
         } catch (IOException e) {
-            // Falls back to the file date below
         }
         return DateHelper.millisToIso(file.lastModified());
     }
 
-    // Short vibration to confirm that the evidence was saved
     private void vibrate() {
         Vibrator vibrator;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -257,9 +245,7 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         }
     }
 
-    // ---------------------------------------------------------------- Image helpers
 
-    // Camera photos keep their real orientation in the metadata, so the image must be rotated when shown
     private int getRotationDegrees(String path) {
         try {
             ExifInterface exif = new ExifInterface(path);
@@ -286,7 +272,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         return bounds;
     }
 
-    // Loads a smaller version of the photo (about the width of the screen) to avoid running out of memory
     private Bitmap loadScaledBitmap(String path, int rotation) {
         BitmapFactory.Options bounds = readBounds(path);
         int maxSide = getResources().getDisplayMetrics().widthPixels;
@@ -308,7 +293,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
     }
 
-    // Real size of the photo (not the reduced one), as the user sees it
     private String getResolutionText(String path, int rotation) {
         BitmapFactory.Options bounds = readBounds(path);
         int width = bounds.outWidth;
@@ -321,7 +305,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         return width + " x " + height + " px";
     }
 
-    // ---------------------------------------------------------------- Delete
 
     private void confirmDelete() {
         new MaterialAlertDialogBuilder(this)
@@ -336,7 +319,6 @@ public class HomeWorkDetailActivity extends AppCompatActivity {
         String photoPath = homeWork.getPhotoPath();
 
         if (dbHelper.deleteHomeWork(homeWorkId) > 0) {
-            // Also remove the evidence photo and the reminder of this task
             if (photoPath != null) {
                 new File(photoPath).delete();
             }

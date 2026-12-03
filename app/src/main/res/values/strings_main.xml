@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_toolbar_title">Journalite — My goals</string>
+    <string name="main_progress_title">PROGRESS</string>
+    <string name="main_progress_format">%1$d of %2$d tasks done with evidence — %3$d%%</string>
+    <string name="main_subjects_label">Subjects</string>
+    <string name="main_all_subjects">All subjects</string>
+    <string name="main_filter_all">All</string>
+    <string name="main_filter_pending">Pending</string>
+    <string name="main_filter_completed">Completed</string>
+    <string name="main_empty">No tasks to show</string>
+    <string name="main_add_homework">Add task</string>
+</resources>

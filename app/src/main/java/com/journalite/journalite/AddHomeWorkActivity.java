@@ -52,7 +52,7 @@ public class AddHomeWorkActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_agregar_tarea);
+        setContentView(R.layout.activity_add_homework);
 
         dbHelper = new AdminSQLiteOpenHelper(this);
         selectedCalendar = Calendar.getInstance();
@@ -107,7 +107,7 @@ public class AddHomeWorkActivity extends AppCompatActivity {
 
     private void setupSubjectSuggestions() {
         Set<String> uniqueSubjects = new LinkedHashSet<>(Arrays.asList(
-                "Programación", "Cálculo", "Física", "Inglés", "Bases de Datos", "General"
+                getResources().getStringArray(R.array.default_subjects)
         ));
 
         uniqueSubjects.addAll(dbHelper.getSubjects());

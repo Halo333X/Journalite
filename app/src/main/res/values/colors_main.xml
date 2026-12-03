@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jl_teal">#469F98</color>
+    <color name="jl_teal_oscuro">#2F6F69</color>
+    <color name="jl_fondo">#EFEEEE</color>
+    <color name="jl_blanco">#FFFFFF</color>
+    <color name="jl_negro">#000000</color>
+    <color name="jl_rojo">#EF1717</color>
+    <color name="jl_verde">#399418</color>
+    <color name="jl_lila">#6577B5</color>
+    <color name="jl_gris">#D9D9D9</color>
+    <color name="jl_pista">#F0EEEE</color>
+    <color name="jl_gris_boton">#CCCCCC</color>
+    <color name="jl_texto">#111111</color>
+</resources>

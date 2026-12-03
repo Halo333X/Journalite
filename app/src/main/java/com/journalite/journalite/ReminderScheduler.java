@@ -9,8 +9,6 @@ import android.os.Build;
 
 import androidx.core.app.NotificationManagerCompat;
 
-// Schedules and cancels the reminder alarm of a homework.
-// The homework id is used as the request code, so schedule() and cancel() always refer to the same alarm.
 public final class ReminderScheduler {
 
     private ReminderScheduler() {
@@ -43,7 +41,6 @@ public final class ReminderScheduler {
         }
     }
 
-    // Cancels the pending alarm (if any) and removes the notification if it is already showing
     public static void cancel(Context context, int homeWorkId) {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
 

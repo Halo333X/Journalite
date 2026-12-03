@@ -19,7 +19,7 @@
     <string name="reminder_channel_description">Notifications to review notes and goals</string>
 
 
-    <!--  Screen 3: task detail and evidence  -->
+    <!--  Detalle de la tarea y evidencia  -->
     <string name="detail_title">Task detail</string>
     <string name="detail_target_date">Target date: %1$s</string>
     <string name="detail_description_label">Description</string>
@@ -46,4 +46,24 @@
     <string name="title_hint">Task or study session title *</string>
     <string name="subject_hint">Select or enter your subject *</string>
     <string name="description_hint">Brief description (topics, pages, exercises)</string>
+
+    <!--  Añadir  -->
+    <string name="label_title">Task title</string>
+    <string name="label_subject">Subject</string>
+    <string name="label_description">Description</string>
+    <string name="label_date">Date</string>
+    <string name="date_hint">Select the date</string>
+    <string name="reminder_switch">Enable review reminder</string>
+    <string name="evidence_note">Note: this task can only be marked as completed by taking an evidence photo.</string>
+    <string name="save_homework">Save task</string>
+
+    <!--  Materias  -->
+    <string-array name="default_subjects">
+        <item>Programming</item>
+        <item>Calculus</item>
+        <item>Physics</item>
+        <item>English</item>
+        <item>Databases</item>
+        <item>General</item>
+    </string-array>
 </resources>
